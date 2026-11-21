@@ -1,0 +1,68 @@
+! Configure rxvt-unicode (urxvt). Reload with: xrdb -merge ~/.config/X11/Xresources
+
+! Use a green-on-black base.
+URxvt.background:       #000000
+URxvt.foreground:       #00ff00
+URxvt.cursorColor:      #60a060
+URxvt.cursorBlink:      false
+
+! Match the 16-color palette to the old_ron vim colors.
+! black
+URxvt.color0:           #000000
+URxvt.color8:           #4d4d4d
+! red
+URxvt.color1:           #cd0000
+URxvt.color9:           #ff5555
+! green
+URxvt.color2:           #2e8b57
+URxvt.color10:          #00ff00
+! yellow
+URxvt.color3:           #cdcd00
+URxvt.color11:          #ffff00
+! blue
+URxvt.color4:           #4169e1
+URxvt.color12:          #add8e6
+! magenta
+URxvt.color5:           #cd00cd
+URxvt.color13:          #eea9b8
+! cyan
+URxvt.color6:           #00cdcd
+URxvt.color14:          #00ffff
+! white
+URxvt.color7:           #bebebe
+URxvt.color15:          #ffffff
+
+! Set the font.
+URxvt.font:             xft:JetBrains Mono:size=11
+URxvt.boldFont:         xft:JetBrains Mono:bold:size=11
+URxvt.letterSpace:      0
+
+! Hide the scrollbar and keep a long history.
+URxvt.scrollBar:        false
+URxvt.saveLines:        10000
+URxvt.scrollTtyOutput:  false
+URxvt.scrollWithBuffer: true
+URxvt.scrollTtyKeypress: true
+
+! Pad the window edges and flag the window urgent on bell.
+URxvt.internalBorder:   4
+URxvt.urgentOnBell:     true
+
+! Free Ctrl+Shift from the ISO 14755 Unicode-input mode.
+URxvt.iso14755:         false
+URxvt.iso14755_52:      false
+
+! Load extensions for clickable URLs and clipboard copy-on-select.
+URxvt.perl-ext-common:  default,matcher,selection-to-clipboard,font-size
+URxvt.url-launcher:     xdg-open
+URxvt.matcher.button:   1
+
+! Copy and paste with the system clipboard on Ctrl+Shift+C/V.
+URxvt.keysym.Shift-Control-C: eval:selection_to_clipboard
+URxvt.keysym.Shift-Control-V: eval:paste_clipboard
+
+! Change the font size with Ctrl+=/Ctrl++, Ctrl+- and Ctrl+0.
+URxvt.keysym.C-equal:   font-size:increase
+URxvt.keysym.C-plus:    font-size:increase
+URxvt.keysym.C-minus:   font-size:decrease
+URxvt.keysym.C-0:       font-size:reset

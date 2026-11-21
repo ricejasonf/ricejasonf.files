@@ -1,0 +1,31 @@
+#! perl
+
+# Remember the starting fonts for reset.
+sub on_start {
+   my ($self) = @_;
+   $self->{orig} = [$self->resource("font"), $self->resource("boldFont")];
+   ()
+}
+
+# Apply the normal and bold fonts.
+sub set_fonts {
+   my ($self, $font, $bold) = @_;
+   $self->cmd_parse("\033]710;$font\007");
+   $self->cmd_parse("\033]711;$bold\007") if defined $bold && length $bold;
+}
+
+# Handle the increase, decrease and reset actions.
+sub on_action {
+   my ($self, $action) = @_;
+   if ($action eq "reset") {
+      $self->set_fonts(@{ $self->{orig} });
+      return 1;
+   }
+   my $step = $action eq "increase" ? 1 : $action eq "decrease" ? -1 : return;
+   my @fonts = map {
+      (my $f = $_ // "") =~ s/size=(\d+)/"size=" . ($1 + $step >= 4 ? $1 + $step : $1)/ge;
+      $f
+   } ($self->resource("font"), $self->resource("boldFont"));
+   $self->set_fonts(@fonts);
+   1
+}
