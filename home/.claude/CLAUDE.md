@@ -8,6 +8,7 @@
 
 ## Commits
 - Write the commit message as one imperative title line with no body. Explanations go in notes or plan files, not commit bodies.
+- Start the title with a verb that names what the commit does to the code: "Add", "Fix", "Refactor", "Remove", "Update", "Consolidate", and so on. Do not start it with the behaviour the code gains ("Fold ...", "Return ...", "Cache ...").
 - Start a bug fix's title with "Fix ...", naming the bug rather than describing the new mechanism.
 - Match the repo's existing title format (check `git log`).
 
